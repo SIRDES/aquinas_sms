@@ -1389,22 +1389,26 @@ export default function Page({
                           }
                           setOpenNotifyParent(true);
                           const studentName = `${studentData?.firstName || ""} ${studentData?.lastName || ""
-                            }`;
-                          const batchName =
-                            fetchedBatches
-                              .find(
-                                (batch: any) =>
-                                  batch?.yearGroup === studentData?.yearGroup,
-                              )
-                              ?.name?.trim()
-                              ?.toUpperCase() || "";
+                            }`?.trim()?.toUpperCase();
+                          // const batchName =
+                          //   fetchedBatches
+                          //     .find(
+                          //       (batch: any) =>
+                          //         batch?.yearGroup === studentData?.yearGroup,
+                          //     )
+                          //     ?.name?.trim()
+                          //     ?.toUpperCase() || "";
 
                           const studentId =
                             studentData?.studentId?.trim()?.toUpperCase() || "";
+                          // setNotificationMessage(
+                          //   `Dear Parent, Your ward, ${studentName
+                          //     ?.trim()
+                          //     ?.toUpperCase()}, ${batchName} results is ready. You can optionally visit https://portal.staquinasshs.org/check-result, enter Student Number: ${studentId} and pay GHS 10 to access it. NB: A PDF download link will be provided. Thank you.`,
+                          // );
+
                           setNotificationMessage(
-                            `Dear Parent, Your ward, ${studentName
-                              ?.trim()
-                              ?.toUpperCase()}, ${batchName} results is ready. You can optionally visit https://portal.staquinasshs.org/check-result, enter Student Number: ${studentId} and pay GHS 10 to access it. NB: A PDF download link will be provided. Thank you.`,
+                            `Dear Parent, you can now log in to our new Student Portal to view your ward, ${studentName}, personal details and exam reports. Visit https://portal.staquinasshs.org with Student ID: ${studentId} and Password: student@123. Please change your password after logging in. For help WhatsApp 0247199122/0240084448`,
                           );
                         }}
                       >
