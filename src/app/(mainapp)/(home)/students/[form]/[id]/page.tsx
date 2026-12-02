@@ -1408,7 +1408,7 @@ export default function Page({
                           // );
 
                           setNotificationMessage(
-                            `Dear Parent, you can now log in to our new Student Portal to view your ward, ${studentName}, personal details and exam reports. Visit https://portal.staquinasshs.org with Student ID: ${studentId} and Password: student@123. Please change your password after logging in. For help WhatsApp 0247199122/0240084448`,
+                            `Dear Parent, you can now log in to our new Student Portal to view your ward, ${studentName}, personal details and exam reports. Visit https://portal.staquinasshs.org with Student Number: ${studentId} and Password: student@123. Please change your password after logging in. For help WhatsApp 0247199122/0240084448`,
                           );
                         }}
                       >
