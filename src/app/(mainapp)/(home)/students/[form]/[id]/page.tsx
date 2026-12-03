@@ -1748,7 +1748,7 @@ export default function Page({
         </DialogContent>
         <DialogActions>
           <Button onClick={handleCropCancel}>Cancel</Button>
-          <Button onClick={handleRetake} variant="contained" color="primary">
+          <Button onClick={handleRetake} variant="outlined" color="primary">
             Retake
           </Button>
           <Button onClick={handleCropConfirm} variant="contained" color="primary">
