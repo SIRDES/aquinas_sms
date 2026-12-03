@@ -389,6 +389,22 @@ export default function Page({
     });
   };
 
+  const handleCropCancel = () => {
+    setCropDialogOpen(false);
+    if (imageSrc) {
+      URL.revokeObjectURL(imageSrc);
+      setImageSrc(null);
+    }
+    setCrop({ x: 0, y: 0 });
+    setZoom(1);
+    setCroppedAreaPixels(null);
+  };
+
+  const handleRetake = () => {
+    handleCropCancel();
+    setCameraDialogOpen(true);
+  };
+
   const handleCropConfirm = async () => {
     if (!imageSrc || !croppedAreaPixels) return;
     const croppedImage = await getCroppedImg(imageSrc, croppedAreaPixels);
@@ -397,6 +413,9 @@ export default function Page({
     // Clean up original object URL
     URL.revokeObjectURL(imageSrc);
     setImageSrc(null);
+    setCrop({ x: 0, y: 0 });
+    setZoom(1);
+    setCroppedAreaPixels(null);
 
     // Upload cropped image to Cloudflare R2
     try {
@@ -1701,7 +1720,7 @@ export default function Page({
       </Dialog>
 
       {/* Crop Dialog */}
-      <Dialog open={cropDialogOpen} onClose={() => setCropDialogOpen(false)} maxWidth="sm" fullWidth>
+      <Dialog open={cropDialogOpen} onClose={handleCropCancel} maxWidth="sm" fullWidth>
         <DialogTitle>Crop Image</DialogTitle>
         <DialogContent sx={{ position: 'relative', height: 300 }}>
           {imageSrc && (
@@ -1728,7 +1747,10 @@ export default function Page({
           </Box>
         </DialogContent>
         <DialogActions>
-          <Button onClick={() => setCropDialogOpen(false)}>Cancel</Button>
+          <Button onClick={handleCropCancel}>Cancel</Button>
+          <Button onClick={handleRetake} variant="contained" color="primary">
+            Retake
+          </Button>
           <Button onClick={handleCropConfirm} variant="contained" color="primary">
             Crop
           </Button>
