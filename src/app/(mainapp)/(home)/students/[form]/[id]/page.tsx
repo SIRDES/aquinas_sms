@@ -158,6 +158,7 @@ export default function Page({
   const [imageSrc, setImageSrc] = useState<string | null>(null);
   const [crop, setCrop] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
   const [zoom, setZoom] = useState(1);
+  const [rotate, setRotate] = useState(0);
   const [croppedAreaPixels, setCroppedAreaPixels] = useState<any>(null);
   // Camera capture states
   const [cameraDialogOpen, setCameraDialogOpen] = useState(false);
@@ -239,17 +240,18 @@ export default function Page({
     }
   };
   useEffect(() => {
-    setCoreSubjects([]);
-    setElectiveSubjects([]);
-    if (selectedBatchExams === undefined) return;
+    // setCoreSubjects([]);
+    // setElectiveSubjects([]);
+    // if (selectedBatchExams === undefined || selectedBatchExams === null) return;
+    // console.log("id>>>>>>>>>>>>>>", id);
     fetchStudentsData();
-    // checkToShowSMSButton();
-  }, [selectedBatchExams, id]);
+  }, [id]);
 
   useEffect(() => {
     setCoreSubjects([]);
     setElectiveSubjects([]);
-    if (selectedBatchExams === undefined) return;
+    // console.log("selectedBatchExams>>>>>>>>>>>>>>", selectedBatchExams);
+    if (selectedBatchExams === undefined || selectedBatchExams === null) return;
     getTestScores();
     checkStudentPayments();
   }, [selectedBatchExams, id]);
@@ -1728,9 +1730,11 @@ export default function Page({
               image={imageSrc}
               crop={crop}
               zoom={zoom}
+              rotation={rotate}
               aspect={1}
               onCropChange={setCrop}
               onZoomChange={setZoom}
+              onRotationChange={setRotate}
               onCropComplete={onCropComplete}
             />
           )}
@@ -1745,6 +1749,17 @@ export default function Page({
               onChange={(_, value) => setZoom(value as number)}
             />
           </Box>
+          {/* <Box sx={{ mt: 2 }}>
+            <Typography variant="body2" gutterBottom>Rotate</Typography>
+            <Slider
+              value={rotate}
+              min={0}
+              max={360}
+              step={1}
+              aria-labelledby="Rotate"
+              onChange={(_, value) => setRotate(value as number)}
+            />
+          </Box> */}
         </DialogContent>
         <DialogActions>
           <Button onClick={handleCropCancel}>Cancel</Button>
