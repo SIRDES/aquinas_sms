@@ -305,7 +305,7 @@ export default function NomineeList() {
         message={snackbar.message}
         severity={snackbar.severity}
         setOpen={setSnackbar}
-        // redirect="/students"
+      // redirect="/students"
       />
       <NomineeFormModal
         open={isModalOpen}
@@ -319,7 +319,7 @@ export default function NomineeList() {
           justifyContent={"space-between"}
           mb={2}
           mt={2}
-          // px={{ xs: 1, sm: 2, md: 3 }}
+        // px={{ xs: 1, sm: 2, md: 3 }}
         >
           <Box display={"flex"} gap={3}>
             <TextField
@@ -396,15 +396,13 @@ export default function NomineeList() {
                           {student?.nomineeCode}
                         </StyledTableCell>
                         <StyledTableCell>
-                          {`${
-                            student?.nominee?.firstName
-                              ? student?.nominee?.firstName
-                              : ""
-                          } ${
-                            student?.nominee?.lastName
+                          {`${student?.nominee?.firstName
+                            ? student?.nominee?.firstName
+                            : ""
+                            } ${student?.nominee?.lastName
                               ? student?.nominee?.lastName
                               : ""
-                          }`
+                            }`
                             .trim()
                             .toUpperCase()}
                         </StyledTableCell>

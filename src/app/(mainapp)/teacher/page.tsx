@@ -89,7 +89,7 @@ export default function Students() {
         message={snackbar.message}
         severity={snackbar.severity}
         setOpen={setSnackbar}
-        // redirect="/students"
+      // redirect="/students"
       />
       <Box>
         {/* <Button onClick={handleAddSubjectToStudents}>handleAddSubjectToStudents</Button> */}

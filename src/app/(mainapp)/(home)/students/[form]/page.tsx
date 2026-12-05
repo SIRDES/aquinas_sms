@@ -208,7 +208,7 @@ export default function Students({
       const response = await getAllClasses(form);
       if (!response.data) return;
       setClasses(response.data);
-    } catch (error: any) {}
+    } catch (error: any) { }
   };
   useEffect(() => {
     fetchClasses();
@@ -308,9 +308,8 @@ export default function Students({
         CassRefID: student?.cassRefID,
         // ID: student?.studentId?.split("/")[1],
         StudentID: student?.studentId?.toUpperCase(),
-        Name: `${student?.firstName} ${
-          student?.middleName ? student?.middleName : ""
-        } ${student?.lastName}`.toUpperCase(),
+        Name: `${student?.firstName} ${student?.middleName ? student?.middleName : ""
+          } ${student?.lastName}`.toUpperCase(),
         // Gender: student?.gender,
         Class:
           `${student?.classInfo?.form} ${student?.classInfo?.name}`.toUpperCase(),
@@ -348,9 +347,8 @@ export default function Students({
       const defaultAvatarArrayBuffer = await defaultAvatarBlob.arrayBuffer();
 
       for (const student of students) {
-        const baseFileName = `${`${student?.firstName ? student?.firstName : ""} ${
-          student?.lastName ? student?.lastName : ""
-        }`
+        const baseFileName = `${`${student?.firstName ? student?.firstName : ""} ${student?.lastName ? student?.lastName : ""
+          }`
           .trim()
           .toUpperCase()}_${student?.cassRefID}`;
 
@@ -358,7 +356,7 @@ export default function Students({
           try {
             const response = await fetch(student.profileImage);
             const blob = await response.blob();
-          
+
             // Determine file extension from content type
             const contentType = blob.type;
             let extension = "png";
@@ -475,7 +473,7 @@ export default function Students({
           gutterBottom
           // mb={2}
           px={{ xs: 1, sm: 2, md: 3 }}
-          // pt={3}
+        // pt={3}
         >
           Students
         </Typography>
@@ -723,9 +721,8 @@ export default function Students({
                             {student?.cassRefID}
                           </StyledTableCell>
                           <StyledTableCell>
-                            {`${student?.firstName ? student?.firstName : ""} ${
-                              student?.lastName ? student?.lastName : ""
-                            }`
+                            {`${student?.firstName ? student?.firstName : ""} ${student?.lastName ? student?.lastName : ""
+                              }`
                               .trim()
                               .toUpperCase()}
                           </StyledTableCell>

@@ -157,7 +157,7 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
         message={snackbar.message}
         severity={snackbar.severity}
         setOpen={setSnackbar}
-        // redirect="/charities"
+      // redirect="/charities"
       />
       <Container maxWidth="lg" sx={{ py: 2 }}>
         <Button
@@ -172,8 +172,8 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
           display="flex"
           justifyContent="space-between"
           mb={1}
-          // mt={1}
-          // px={{ xs: 1, sm: 2, md: 3 }}
+        // mt={1}
+        // px={{ xs: 1, sm: 2, md: 3 }}
         >
           <Typography variant="h6">Award user details</Typography>
         </Box>

@@ -151,7 +151,7 @@ export default function AdminExamsUploadResults({
         if (!student?.["Admission Number"]) {
           throw new Error("SSID is required");
         }
-        
+
         return {
           subjectId: subjectId as string,
           batchId: examId as string,

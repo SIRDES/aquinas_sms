@@ -267,7 +267,7 @@ export default function ElectionUsers() {
         message={snackbar.message}
         severity={snackbar.severity}
         setOpen={setSnackbar}
-        // redirect="/students"
+      // redirect="/students"
       />
       <UserFormModal
         open={isModalOpen}
@@ -282,7 +282,7 @@ export default function ElectionUsers() {
           justifyContent={"space-between"}
           mb={2}
           mt={2}
-          // px={{ xs: 1, sm: 2, md: 3 }}
+        // px={{ xs: 1, sm: 2, md: 3 }}
         >
           <Box display={"flex"} gap={3}>
             <TextField
@@ -355,9 +355,8 @@ export default function ElectionUsers() {
                     .map((student: any, index: number) => (
                       <StyledTableRow key={index}>
                         <StyledTableCell>
-                          {`${student?.firstName ? student?.firstName : ""} ${
-                            student?.lastName ? student?.lastName : ""
-                          }`
+                          {`${student?.firstName ? student?.firstName : ""} ${student?.lastName ? student?.lastName : ""
+                            }`
                             .trim()
                             .toUpperCase()}
                         </StyledTableCell>

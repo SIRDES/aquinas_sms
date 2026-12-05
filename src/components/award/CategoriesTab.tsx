@@ -142,7 +142,7 @@ export default function CategoriesTab() {
         message={snackbar.message}
         severity={snackbar.severity}
         setOpen={setSnackbar}
-        // redirect="/students"
+      // redirect="/students"
       />
       <AddOrEditCategoryModal
         open={openAddNewCategoryDialog}

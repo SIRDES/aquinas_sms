@@ -162,15 +162,13 @@ export default function AwardPayments() {
     setExcelData(
       students.map((student: any) => ({
         ID: student?.nomineeCode,
-        Name: `${
-          student?.nominee?.firstName
-            ? student?.nominee?.firstName?.toUpperCase()
-            : ""
-        } ${
-          student?.nominee?.lastName
+        Name: `${student?.nominee?.firstName
+          ? student?.nominee?.firstName?.toUpperCase()
+          : ""
+          } ${student?.nominee?.lastName
             ? student?.nominee?.lastName?.toUpperCase()
             : ""
-        }`,
+          }`,
         Category: `${student?.category?.name?.toUpperCase()}`,
         Amount: student?.amount,
         Status: student?.status,
@@ -231,7 +229,7 @@ export default function AwardPayments() {
         message={snackbar.message}
         severity={snackbar.severity}
         setOpen={setSnackbar}
-        // redirect="/students"
+      // redirect="/students"
       />
       <Box>
         <Grid container spacing={1} my={2}>
@@ -307,15 +305,13 @@ export default function AwardPayments() {
                           {student?.nomineeCode}
                         </StyledTableCell>
                         <StyledTableCell>
-                          {`${
-                            student?.nominee?.firstName
-                              ? student?.nominee?.firstName?.toUpperCase()
-                              : ""
-                          } ${
-                            student?.nominee?.lastName
+                          {`${student?.nominee?.firstName
+                            ? student?.nominee?.firstName?.toUpperCase()
+                            : ""
+                            } ${student?.nominee?.lastName
                               ? student?.nominee?.lastName?.toUpperCase()
                               : ""
-                          }`}
+                            }`}
                         </StyledTableCell>
                         <StyledTableCell>
                           {student?.category?.name}

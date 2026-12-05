@@ -207,7 +207,7 @@ export default function Students({
       const response = await getAllClasses(form);
       if (!response.data) return;
       setClasses(response.data);
-    } catch (error: any) {}
+    } catch (error: any) { }
   };
   useEffect(() => {
     fetchClasses();
@@ -307,9 +307,8 @@ export default function Students({
         CassRefID: student?.cassRefID,
         // ID: student?.studentId?.split("/")[1],
         StudentID: student?.studentId?.toUpperCase(),
-        Name: `${student?.firstName} ${
-          student?.middleName ? student?.middleName : ""
-        } ${student?.lastName}`.toUpperCase(),
+        Name: `${student?.firstName} ${student?.middleName ? student?.middleName : ""
+          } ${student?.lastName}`.toUpperCase(),
         // Gender: student?.gender,
         Class:
           `${student?.classInfo?.form} ${student?.classInfo?.name}`.toUpperCase(),
@@ -407,7 +406,7 @@ export default function Students({
           gutterBottom
           // mb={2}
           px={{ xs: 1, sm: 2, md: 3 }}
-          // pt={3}
+        // pt={3}
         >
           Students
         </Typography>
@@ -647,9 +646,8 @@ export default function Students({
                             {student?.cassRefID}
                           </StyledTableCell>
                           <StyledTableCell>
-                            {`${student?.firstName ? student?.firstName : ""} ${
-                              student?.lastName ? student?.lastName : ""
-                            }`
+                            {`${student?.firstName ? student?.firstName : ""} ${student?.lastName ? student?.lastName : ""
+                              }`
                               .trim()
                               .toUpperCase()}
                           </StyledTableCell>
